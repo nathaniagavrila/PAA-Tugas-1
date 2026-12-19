@@ -1,17 +1,13 @@
 # Data
 
-Download dari: <isi link Drive di sini>
+Taruh tiga file dataset dari dosen di folder ini:
 
-Taruh 3 file ini di folder `data/`:
-
-- `AgriFood_labels.npy`
 - `our_AgriFood_memory_bank.npy`
 - `our_AgriFoodall_features.npy`
+- `AgriFood_labels.npy`
 
-File `.npy` tidak di-push ke GitHub karena ukurannya besar.
-
-Jalankan program dari root repo:
+File `.npy` tidak disertakan di repository karena ukurannya besar. Setelah file tersedia, cek dari folder utama repository:
 
 ```
-python baseline/main.py
+python -m solusi.data
 ```

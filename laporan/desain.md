@@ -1,5 +1,7 @@
 # Desain Solusi Divide and Conquer
 
+> Bagian ini menjelaskan partisi versi awal (`solusi/partisi.py`). Algoritma final memakai ide yang sama dengan 512 cluster, 8 cluster diperiksa, dan implementasi yang dioptimasi di `solusi/partisi_maks.py`. Waktunya ada di `hasil/waktu_final.csv`.
+
 ## Problem
 
 Data train berisi 337.500 vektor float32 berdimensi 32 yang dianggap normal. Solusi menghitung jarak Euclidean dari setiap data test ke data train terdekat.
