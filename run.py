@@ -7,6 +7,7 @@ import numpy as np
 from solusi.partisi import PartitionDetector
 from solusi.data import load_train, load_test
 from solusi.threshold import threshold_from_train
+from solusi.data import split_train
 
 
 def main():
@@ -23,9 +24,11 @@ def main():
     if args.test_limit:
         X_test = X_test[:args.test_limit]
 
-    n_val = max(1, int(X_train.shape[0] * 0.2))
-    build = np.asarray(X_train[:-n_val])
-    validation = np.asarray(X_train[-n_val:])
+    build, validation = split_train(
+        X_train,
+        validation_fraction=0.2,
+        seed=42,
+    )
 
     detector = PartitionDetector(
         n_clusters=args.clusters,

@@ -48,7 +48,7 @@ def main():
                               lloyd_iterations=3, batch_size=5000),
             train[:n_full],
             test[:m],
-            repeats=1,
+            repeats=3,
         )
         rows.append({"dimension": "M", "size": m, "N": n_full, "M": m,
                      "median_seconds": elapsed})
