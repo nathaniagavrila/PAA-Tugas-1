@@ -17,12 +17,12 @@ N_FITUR = 32
 
 def load_train():
     """Fitur train (337500, 32), semuanya dianggap normal."""
-    return np.load(DATA_DIR / "our_AgriFood_memory_bank.npy")
+    return np.load(DATA_DIR / "our_AgriFood_memory_bank.npy", mmap_mode="r")
 
 
 def load_test():
     """Fitur test (900000, 32). Hanya untuk testing."""
-    return np.load(DATA_DIR / "our_AgriFoodall_features.npy")
+    return np.load(DATA_DIR / "our_AgriFoodall_features.npy", mmap_mode="r")
 
 
 def load_labels():
