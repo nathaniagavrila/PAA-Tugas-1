@@ -701,23 +701,23 @@ Format: `- [ ]` belum dikerjakan, `- [x]` sudah selesai. Centang hanya kalau Def
 - [x] Ketentuan tugas masuk ke repo
 - [x] Struktur awal repo dan baseline masuk ke repo
 - [x] `roadmap.md` dibuat
-- [ ] Roadmap dibaca dan disetujui Rafa
+- [x] Roadmap dibaca dan disetujui Rafa
 - [ ] Roadmap dibaca dan disetujui Kadek
 
 **Phase 1: Project Understanding**
 
 - [ ] 1.1 Link dataset diisi (Kadek)
-- [ ] 1.2 Dataset siap di laptop Rafa (Rafa)
+- [x] 1.2 Dataset siap di laptop Rafa (Rafa)
 - [ ] 1.3 Pertanyaan baseline terkirim ke dosen (Kadek)
 - [ ] 1.4 Pertanyaan format dan library terkirim ke dosen (Rafa)
 - [ ] 1.5 Keduanya bisa menjelaskan baseline (Berdua)
 - [ ] 1.6 Mesin benchmark dipilih (Berdua)
-- [ ] 1.7 `requirements.txt` dibuat (Rafa)
+- [x] 1.7 `requirements.txt` dibuat (Rafa)
 
 **Phase 2: Dataset Exploration**
 
-- [ ] 2.1 Statistik data train (Rafa)
-- [ ] 2.2 Duplikat, norm, dan PCA data train (Rafa)
+- [x] 2.1 Statistik data train (Rafa)
+- [x] 2.2 Norm dan PCA data train (Rafa)
 - [ ] 2.3 Struktur data test (Kadek)
 - [ ] 2.4 Struktur label (Kadek)
 - [ ] 2.5 Data build dan validasi (Kadek)
@@ -725,41 +725,41 @@ Format: `- [ ]` belum dikerjakan, `- [x]` sudah selesai. Centang hanya kalau Def
 
 **Phase 3: Algorithm Research and Design**
 
-- [ ] 3.1 Riset K1 sampai K3 (Rafa)
+- [x] 3.1 Riset K1 sampai K3 (Rafa)
 - [ ] 3.2 Riset K4 dan K5 (Kadek)
 - [ ] 3.3 Dua kandidat dipilih (Berdua)
-- [ ] 3.4 Pseudocode dan kompleksitas D&C (Rafa)
+- [x] 3.4 Pseudocode dan kompleksitas D&C (Rafa)
 - [ ] 3.5 Pseudocode dan kompleksitas greedy (Kadek)
 - [ ] 3.6 Review silang kompleksitas (Berdua)
 - [ ] 3.7 Interface disepakati (Berdua)
 
 **Phase 4: Implementation**
 
-- [ ] 4.1 Prototipe D&C (Rafa)
+- [x] 4.1 Prototipe D&C (Rafa)
 - [ ] 4.2 Prototipe greedy (Kadek)
 - [ ] 4.3 KNN exact versi batch (Kadek)
 - [ ] 4.4 Uji pada subset data train (Berdua)
 - [ ] 4.5 Algoritma final dipilih (Berdua)
-- [ ] 4.6 Integrasi dan `run.py` (Rafa)
+- [x] 4.6 Integrasi dan `run.py` (Rafa)
 - [ ] 4.7 Threshold dan unit test (Kadek)
 - [ ] 4.8 Review silang kode (Berdua)
 
 **Phase 5: Baseline Benchmarking**
 
 - [ ] 5.1 Salinan baseline untuk benchmark (Kadek)
-- [ ] 5.2 Alat ukur waktu dan memori (Rafa)
+- [x] 5.2 Alat ukur waktu dan memori (Rafa)
 - [ ] 5.3 Waktu B0 dan B1 pada subset (Kadek)
 - [ ] 5.4 Cek linearitas dan ekstrapolasi (Kadek)
 - [ ] 5.5 B2 pada seluruh data (Kadek)
-- [ ] 5.6 Waktu solusi final (Rafa)
+- [x] 5.6 Waktu solusi final (Rafa)
 
 **Phase 6: Evaluation and Empirical Analysis**
 
 - [ ] Konfigurasi final di-commit sebelum label dibuka (Berdua)
 - [ ] 6.1 Kode metrik (Kadek)
 - [ ] 6.2 Metrik solusi dan B2 (Kadek)
-- [ ] 6.3 Uji skala N (Rafa)
-- [ ] 6.4 Uji skala M (Rafa)
+- [x] 6.3 Uji skala N (Rafa)
+- [x] 6.4 Uji skala M (Rafa)
 - [ ] 6.5 Kompleksitas empiris dibandingkan dengan teori (Rafa)
 - [ ] 6.6 Uji parameter (Rafa)
 - [ ] 6.7 Kurva dan mask (Kadek)
@@ -768,14 +768,14 @@ Format: `- [ ]` belum dikerjakan, `- [x]` sudah selesai. Centang hanya kalau Def
 **Phase 7: Reporting and Documentation**
 
 - [ ] 7.1 Pendahuluan dan dataset (Kadek)
-- [ ] 7.2 Desain algoritma (Rafa)
-- [ ] 7.3 Kompleksitas D&C (Rafa)
+- [x] 7.2 Desain algoritma (Rafa)
+- [x] 7.3 Kompleksitas D&C (Rafa)
 - [ ] 7.4 Kompleksitas greedy (Kadek)
 - [ ] 7.5 Metode benchmark (Kadek)
-- [ ] 7.6 Hasil waktu dan skala (Rafa)
+- [x] 7.6 Hasil waktu dan skala (Rafa)
 - [ ] 7.7 Hasil kualitas (Kadek)
 - [ ] 7.8 Kesimpulan (Berdua)
-- [ ] 7.9 `README.md` root (Rafa)
+- [x] 7.9 `README.md` root (Rafa)
 - [ ] Semua bagian direview silang (Berdua)
 
 **Phase 8: Final Review and Submission**
