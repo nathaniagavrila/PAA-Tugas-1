@@ -1,3 +1,7 @@
 data/*.npy
 __pycache__/
 /mask.png
+*.py[cod]
+.pytest_cache/
+hasil/*.npy
+*.npz
