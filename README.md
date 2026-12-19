@@ -1,6 +1,6 @@
 # PAA Tugas 1 - Deteksi Anomali AgriFood
 
-Solusi memakai partisi k-means: data train dibagi menjadi 128 cluster, lalu setiap data test dicari pada 4 cluster terdekat.
+Solusi final memakai partisi k-means (divide and conquer): data train dibagi menjadi 512 cluster, lalu setiap data test dicari pada 8 cluster terdekat. Kodenya ada di `solusi/partisi_maks.py`.
 
 ## Instalasi
 
@@ -17,10 +17,12 @@ Dataset harus berada di `data/`:
 ## Eksekusi
 
 ```powershell
-python run.py
-python run.py --test-limit 1000
+python hitung_skor.py final
+python -m benchmark.ukur_final --mesin NAMA
 python -m pytest -q
 python eksperimen/eda_train.py
 ```
 
-Output disimpan ke `hasil/scores.npy` dan `hasil/predictions.npy`. Threshold diturunkan dari data validasi train tanpa memakai label test.
+`hitung_skor.py` menyimpan skor ke `hasil/skor_final.npy` serta threshold dan parameter ke `hasil/skor_final.json`. Threshold diturunkan dari data validasi train tanpa memakai label test.
+
+`run.py` menjalankan partisi versi awal (128 cluster, 4 diperiksa).

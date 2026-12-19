@@ -4,8 +4,9 @@ Semua metode memakai prosedur yang sama: fit pada data build, threshold dari
 data validasi train, lalu skor data test. Label test tidak dibuka.
 
 Jalankan dari root repo:
+    python hitung_skor.py final       (algoritma final: 512 cluster, periksa 8)
     python hitung_skor.py exact
-    python hitung_skor.py partisi
+    python hitung_skor.py partisi     (partisi versi awal)
     python hitung_skor.py greedy
     python hitung_skor.py exact --coba 2000     (percobaan, tidak menyimpan file)
 """
@@ -21,9 +22,11 @@ from solusi.data import load_test, load_train, split_train
 from solusi.exact import ExactKNN
 from solusi.greedy import GreedyDetector
 from solusi.partisi import PartitionDetector
+from solusi.partisi_maks import buat_final
 from solusi.threshold import threshold_from_train
 
-DETECTOR = {"exact": ExactKNN, "partisi": PartitionDetector, "greedy": GreedyDetector}
+DETECTOR = {"final": buat_final, "exact": ExactKNN, "partisi": PartitionDetector,
+            "greedy": GreedyDetector}
 TNR = 0.95
 
 
