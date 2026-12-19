@@ -14,13 +14,14 @@ from solusi.partisi import PartitionDetector
 
 
 REPEATS = 3
+M_SIZES = (1_000, 10_000, 100_000, 900_000)
 
 
 def new_detector(n):
     return PartitionDetector(
         n_clusters=min(128, n),
         partitions_to_search=4,
-        lloyd_iterations=3,
+        lloyd_iterations=5,
         batch_size=5000,
     )
 
@@ -77,6 +78,11 @@ def main():
 
     train = np.asarray(load_train())
     test = np.asarray(load_test())
+    if test.shape[0] != M_SIZES[-1]:
+        raise ValueError(
+            f"Expected {M_SIZES[-1]} test rows for the full-M measurement, "
+            f"got {test.shape[0]}"
+        )
     rows = []
 
     with threadpool_limits(limits=1):
@@ -92,7 +98,7 @@ def main():
         full_fit_seconds, _, detector = measure_fit_and_score(
             full_train, test[:1_000]
         )
-        for m in (1_000, 10_000, 100_000):
+        for m in M_SIZES:
             score_seconds = measure_score(detector, test[:m])
             add_row(
                 rows, "M", m, len(full_train), m, full_fit_seconds, score_seconds

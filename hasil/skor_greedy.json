@@ -1,0 +1,12 @@
+{
+  "metode": "greedy",
+  "parameter": {
+    "n_wakil": 2700,
+    "batch_size": 1000
+  },
+  "threshold": 0.0015794165447315343,
+  "tnr": 0.95,
+  "n_build": 270000,
+  "n_validasi": 67500,
+  "n_test": 900000
+}

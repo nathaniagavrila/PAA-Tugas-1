@@ -1,0 +1,15 @@
+{
+  "metode": "partisi",
+  "parameter": {
+    "n_clusters": 128,
+    "partitions_to_search": 4,
+    "lloyd_iterations": 5,
+    "batch_size": 5000,
+    "seed": 42
+  },
+  "threshold": 0.0010407057516813147,
+  "tnr": 0.95,
+  "n_build": 270000,
+  "n_validasi": 67500,
+  "n_test": 900000
+}
