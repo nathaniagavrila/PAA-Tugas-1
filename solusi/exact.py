@@ -11,7 +11,11 @@ class ExactNearestNeighbor:
         return self
 
     def score(self, X_test):
+        if self.X_train is None:
+            raise RuntimeError("fit must be called before score")
         X_test = np.ascontiguousarray(X_test, dtype=np.float32)
+        if X_test.shape[1] != self.X_train.shape[1]:
+            raise ValueError("test feature count does not match training feature count")
         train_norm = np.einsum("ij,ij->i", self.X_train, self.X_train)
         result = np.empty(X_test.shape[0], dtype=np.float32)
 

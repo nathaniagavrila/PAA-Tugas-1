@@ -23,9 +23,14 @@ def load_labels(path=None):
 
 
 def split_train(X, validation_fraction=0.2, seed=42):
-    """Split a contiguous train block into build and validation sets."""
-    del seed
-    n_val = int(X.shape[0] * validation_fraction)
-    n_build = X.shape[0] - n_val
+    """Split train data randomly and reproducibly into build and validation sets."""
     X = np.asarray(X)
-    return X[:n_build].copy(), X[n_build:].copy()
+    if not 0.0 < validation_fraction < 1.0:
+        raise ValueError("validation_fraction must be between 0 and 1")
+    n = X.shape[0]
+    rng = np.random.default_rng(seed)
+    indices = rng.permutation(n)
+    n_val = max(1, int(n * validation_fraction))
+    validation_indices = indices[:n_val]
+    build_indices = indices[n_val:]
+    return X[build_indices].copy(), X[validation_indices].copy()
