@@ -13,6 +13,8 @@ class PartitionDetector:
         self.seed = int(seed)
         self.centroids = None
         self.members = None
+        self.member_norms = None
+        self.nonempty_clusters = None
         if self.n_clusters < 1:
             raise ValueError("n_clusters must be at least 1")
         if self.partitions_to_search < 1:
@@ -26,6 +28,10 @@ class PartitionDetector:
         rng = np.random.default_rng(self.seed)
         X_train = np.ascontiguousarray(X_train, dtype=np.float32)
         n = X_train.shape[0]
+        if n == 0:
+            raise ValueError("X_train must contain at least one row")
+        if self.n_clusters > n:
+            raise ValueError("n_clusters cannot exceed the number of training rows")
         init_ids = rng.choice(n, size=self.n_clusters, replace=False)
         centroids = X_train[init_ids].copy()
         assignment = np.empty(n, dtype=np.int32)
@@ -49,14 +55,20 @@ class PartitionDetector:
 
         self.centroids = centroids
         self.members = [
-            np.ascontiguousarray(X_train[assignment == cluster])
+            np.ascontiguousarray(X_train[assignment == cluster], dtype=np.float64)
             for cluster in range(self.n_clusters)
         ]
+        self.member_norms = [
+            np.einsum("ij,ij->i", points, points) for points in self.members
+        ]
+        self.nonempty_clusters = np.flatnonzero(
+            np.fromiter((len(points) > 0 for points in self.members), dtype=bool)
+        )
         return self
 
     def score(self, X_test):
-        X_test = np.ascontiguousarray(X_test, dtype=np.float32)
-        scores = np.empty(X_test.shape[0], dtype=np.float32)
+        X_test = np.ascontiguousarray(X_test, dtype=np.float64)
+        scores = np.empty(X_test.shape[0], dtype=np.float64)
         if self.centroids is None:
             raise RuntimeError("fit must be called before score")
         if X_test.shape[1] != self.centroids.shape[1]:
@@ -65,32 +77,31 @@ class PartitionDetector:
         for start in range(0, X_test.shape[0], self.batch_size):
             end = min(start + self.batch_size, X_test.shape[0])
             batch = X_test[start:end]
-            delta = batch[:, None, :] - self.centroids[None, :, :]
+            centroids = self.centroids.astype(np.float64, copy=False)
+            delta = batch[:, None, :] - centroids[None, :, :]
             centroid_distances = np.einsum("ijk,ijk->ij", delta, delta)
-            p = min(self.partitions_to_search, self.n_clusters)
+            nonempty_distances = centroid_distances[:, self.nonempty_clusters]
+            p = min(self.partitions_to_search, len(self.nonempty_clusters))
             nearest = np.argpartition(
-                centroid_distances, kth=p - 1, axis=1
+                nonempty_distances, kth=p - 1, axis=1
             )[:, :p]
-            batch_scores = np.full(batch.shape[0], np.inf, dtype=np.float32)
+            nearest = self.nonempty_clusters[nearest]
+            batch_scores = np.full(batch.shape[0], np.inf, dtype=np.float64)
             batch_norm = np.einsum("ij,ij->i", batch, batch)
 
             for cluster in np.unique(nearest):
                 points = self.members[int(cluster)]
-                if points.shape[0] == 0:
-                    continue
-                point_norm = np.einsum("ij,ij->i", points, points)
+                rows = np.flatnonzero(np.any(nearest == cluster, axis=1))
+                queries = batch[rows]
+                query_norm = batch_norm[rows]
                 distances_sq = (
-                    batch_norm[:, None]
-                    + point_norm[None, :]
-                    - 2.0 * (batch @ points.T)
+                    query_norm[:, None]
+                    + self.member_norms[int(cluster)][None, :]
+                    - 2.0 * (queries @ points.T)
                 )
                 np.maximum(distances_sq, 0.0, out=distances_sq)
                 batch_minimum = np.sqrt(np.min(distances_sq, axis=1))
-                rows = np.flatnonzero(np.any(nearest == cluster, axis=1))
-                if rows.size:
-                    batch_scores[rows] = np.minimum(
-                        batch_scores[rows], batch_minimum[rows]
-                    )
+                batch_scores[rows] = np.minimum(batch_scores[rows], batch_minimum)
 
             scores[start:end] = batch_scores
 
