@@ -1,0 +1,18 @@
+{
+  "metode": "final",
+  "parameter": {
+    "k": 512,
+    "p": 8,
+    "iterasi": 5,
+    "sampel": 50000,
+    "seed": 42,
+    "blok_centroid": 512,
+    "blok_cluster": 256,
+    "thread": 1
+  },
+  "threshold": 0.0010402433555643977,
+  "tnr": 0.95,
+  "n_build": 270000,
+  "n_validasi": 67500,
+  "n_test": 900000
+}

@@ -69,6 +69,11 @@ class PartisiMaks(PartisiCepat):
         return np.sqrt(np.einsum("ij,ij->i", selisih, selisih))
 
 
+def buat_final(thread=1):
+    """Algoritma final: 512 cluster, 8 cluster diperiksa."""
+    return PartisiMaks(k=512, p=8, thread=thread)
+
+
 class PartisiGPU:
     """Versi PyTorch. Waktu memindahkan data ke dan dari GPU termasuk di fit/score."""
 
