@@ -1,12 +1,17 @@
 # Deteksi Anomali AgriFood dengan Partisi (Divide and Conquer)
 
-Tugas 1 mata kuliah Perancangan dan Analisis Algoritma.
+Tugas 1 Perancangan dan Analisis Algoritma.
 
 Proyek ini menentukan apakah setiap data test normal atau anomali berdasarkan jaraknya ke data train terdekat. Baseline KNN membandingkan setiap data test dengan seluruh 337.500 data train. Solusi ini membagi data train menjadi 512 cluster dan hanya mencari di 8 cluster terdekat.
 
 **Hasil utama:** 900.000 data test diproses dalam **8,1 detik** dengan CPU 1 thread, dan kualitas deteksinya setara dengan KNN exact.
 
-## Hasil
+## 1. Anggota
+
+- Rafa Rizki Aira Swala (5054251017)
+- Kadek Nathania Gavrila Astika (5054251050)
+
+## 2. Hasil
 
 | Metode | Total waktu | Partisi final lebih cepat | ROC-AUC | PR-AUC |
 |---|---:|---:|---:|---:|
@@ -24,7 +29,7 @@ Semua waktu diukur dengan CPU 1 thread pada Intel Core i5-13450HX dan RAM 16 GB,
 
 ![Mask label dan hasil deteksi](hasil/final/gambar/mask.png)
 
-## Cara kerja
+## 3. Cara kerja
 
 1. **Divide:** K-means membagi data train menjadi 512 cluster. Centroid dihitung dari 50.000 sampel, lalu semua data dimasukkan ke cluster terdekat.
 2. **Conquer:** untuk setiap data test, cari data train terdekat di 8 cluster yang centroid-nya paling dekat.
@@ -33,7 +38,7 @@ Semua waktu diukur dengan CPU 1 thread pada Intel Core i5-13450HX dan RAM 16 GB,
 
 Hasilnya bersifat pendekatan, karena data terdekat bisa berada di cluster yang tidak diperiksa. Pada data test, keputusan normal atau anomali sama dengan KNN exact untuk 99,92% data.
 
-## Instalasi
+## 4. Instalasi
 
 Membutuhkan Python 3.11 atau lebih baru.
 
@@ -57,11 +62,11 @@ Pastikan dataset terbaca dengan benar:
 python -m solusi.data
 ```
 
-## Menjalankan
+## 5. Menjalankan
 
 Jalankan semua perintah dari folder utama repository.
 
-### 1. Hitung skor dan threshold
+### 5.1 Hitung skor dan threshold
 
 ```
 python hitung_skor.py final
@@ -71,7 +76,7 @@ Skor disimpan di `hasil/skor_final.npy`, sedangkan threshold dan parameter di `h
 
 Ganti `final` dengan `greedy`, `exact`, atau `partisi` (versi awal) untuk metode lain. Metode `exact` bisa memakan waktu sekitar 30 menit atau lebih.
 
-### 2. Evaluasi dengan label test
+### 5.2 Evaluasi dengan label test
 
 ```
 python -m evaluasi.jalankan --metode Final hasil/skor_final.npy 0.0010402433555643977 --output-dir hasil/final
@@ -79,7 +84,7 @@ python -m evaluasi.jalankan --metode Final hasil/skor_final.npy 0.00104024335556
 
 Perintah ini membuat tabel metrik, kurva ROC dan PR, serta gambar mask, dan **menimpa** isi `hasil/final`. Ulangi `--metode NAMA FILE THRESHOLD` untuk membandingkan sampai tiga metode.
 
-### 3. Ukur waktu
+### 5.3 Ukur waktu
 
 ```
 python -m benchmark.ukur_baseline --mesin NAMA
@@ -90,7 +95,7 @@ python -m evaluasi.grafik_waktu
 
 Tiga perintah pertama menimpa file waktu di `hasil/`. Perintah terakhir membuat grafik dari file tersebut.
 
-### Tes
+### 5.4 Tes
 
 ```
 python -m pytest -q
@@ -98,36 +103,35 @@ python -m pytest -q
 
 Satu tes dilewati jika PyTorch tidak terpasang. PyTorch tidak diperlukan oleh solusi final.
 
-### Program asli dari dosen
+### 5.5 Program asli dari dosen
 
 `baseline/main.py` memproses seluruh data test dengan loop, sehingga bisa berjalan berjam-jam. Program ini juga membutuhkan PyTorch. Untuk mengukur kecepatannya, gunakan `benchmark.ukur_baseline`.
 
-## Struktur folder
+## 6. Struktur folder
 
-```
-baseline/        Program KNN dari dosen
-solusi/          Algoritma dan pemuatan data
-  partisi_maks.py    Solusi final
-  partisi_cepat.py   Dasar solusi final (K-means dengan sampel)
-  partisi.py         Partisi versi awal
-  greedy.py          Greedy k-center
-  exact.py           KNN exact per batch (B2)
-  threshold.py       Penentuan threshold
-  data.py            Pemuatan dan pembagian data
-benchmark/       Pengukuran waktu
-evaluasi/        Metrik, kurva, mask, dan grafik waktu
-eksperimen/      Eksplorasi data dan uji parameter
-tests/           Tes otomatis
-hasil/           Tabel dan gambar hasil
-  final/             Evaluasi solusi final
-laporan/         Catatan desain algoritma
-hitung_skor.py   Menghitung skor dan threshold
-run.py           Menjalankan partisi versi awal
+```text
+PAA-Tugas-1/
+├── baseline/              # Program KNN dari dosen
+├── benchmark/             # Pengukuran waktu
+├── data/                  # Tempat file dataset (.npy tidak disertakan)
+├── eksperimen/            # Eksplorasi data dan uji parameter
+├── evaluasi/              # Metrik, kurva, mask, dan grafik waktu
+├── hasil/                 # Tabel dan gambar hasil
+│   ├── final/             # Evaluasi solusi final
+│   └── gambar/            # Grafik waktu, serta kurva dan mask versi awal
+├── laporan/               # Catatan desain algoritma
+├── solusi/                # Algoritma dan pemuatan data
+│   ├── partisi_maks.py    # Solusi final
+│   ├── partisi_cepat.py   # Dasar solusi final (K-means dengan sampel)
+│   ├── partisi.py         # Partisi versi awal
+│   ├── greedy.py          # Greedy k-center
+│   ├── exact.py           # KNN exact per batch (B2)
+│   ├── threshold.py       # Penentuan threshold
+│   └── data.py            # Pemuatan dan pembagian data
+├── tests/                 # Tes otomatis
+├── hitung_skor.py         # Menghitung skor dan threshold
+├── run.py                 # Menjalankan partisi versi awal
+└── requirements.txt       # Daftar library Python
 ```
 
 `hasil/metrik.csv`, `hasil/skala.csv`, serta kurva dan mask di `hasil/gambar/` berasal dari partisi versi awal.
-
-## Anggota
-
-- Rafa Rizki Aira Swala (5054251017)
-- Kadek Nathania Gavrila Astika (5054251050)
