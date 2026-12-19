@@ -1,4 +1,5 @@
 import numpy as np
+from scipy.stats import spearmanr
 
 from solusi.exact import ExactKNN
 from solusi.partisi import PartitionDetector
@@ -30,9 +31,27 @@ def test_partition_scores_approximate_exact_ordering_on_subset():
     )
     approximate = detector.fit(train).score(test)
 
-    correlation = np.corrcoef(exact, approximate)[0, 1]
+    correlation = spearmanr(exact, approximate).statistic
     assert np.isfinite(correlation)
     assert correlation > 0.5
+
+
+def test_partition_preserves_small_distances_against_large_norms():
+    rng = np.random.default_rng(23)
+    center = rng.normal(size=32)
+    train = (center + 1e-4 * rng.normal(size=(500, 32))).astype(np.float32)
+    test = (center + 1e-4 * rng.normal(size=(40, 32))).astype(np.float32)
+    exact_scores = ExactKNN(batch_size=20).fit(train).score(test)
+    partition_scores = PartitionDetector(
+        n_clusters=1,
+        partitions_to_search=1,
+        lloyd_iterations=2,
+        batch_size=13,
+        seed=23,
+    ).fit(train).score(test)
+
+    assert np.all(partition_scores > 0)
+    np.testing.assert_allclose(partition_scores, exact_scores, rtol=1e-5, atol=1e-9)
 
 
 def test_partition_rejects_invalid_parameters():

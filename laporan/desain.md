@@ -47,6 +47,26 @@ Dengan `N` data train, `M` data test, `d=32`, `k` cluster, `p` cluster diperiksa
 
 Jika `k` dan `p` tetap, fit mendekati linear terhadap `N`, sedangkan pencarian mendekati `O(M*N*d/k)` dibandingkan KNN exact `O(M*N*d)`. Hasil bersifat approximate karena tetangga exact mungkin berada pada cluster yang tidak diperiksa.
 
+## Verifikasi presisi dan lingkungan
+
+Perhitungan jarak pada data anggota cluster memakai float64. Pada 1.000 sampel validasi dari `split_train` (seed 42), dengan seluruh 270.000 data build:
+
+- Spearman partisi terhadap `ExactKNN`: **0,99967082**.
+- Semua 1.000 skor partisi bukan nol.
+- Label test tidak dimuat atau digunakan.
+
+Benchmark memakai satu thread. Spesifikasi mesin `rog`:
+
+| Komponen | Spesifikasi |
+|---|---|
+| CPU | Intel Core i5-13450HX, 10 core / 16 logical processor |
+| RAM | 16 GB |
+| GPU | Intel UHD Graphics; NVIDIA GeForce RTX 4050 Laptop GPU |
+| Python | 3.11.9 |
+| NumPy | 2.4.6 |
+
+Waktu baseline ada di `hasil/waktu.csv`; waktu fit dan score partisi pada skala N/M ada di `hasil/skala.csv`.
+
 ## Parameter
 
 Parameter final awal: `k=128`, `p=4`, lima iterasi Lloyd, batch 5000. Parameter dipilih untuk membatasi memori sekaligus menjaga pencarian hanya pada sekitar 4/128 dari data train. Semua pilihan parameter memakai data train/validasi, bukan label test.
